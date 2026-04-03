@@ -1,36 +1,58 @@
 'use client'
 
-import { useState } from 'react'
+import { useMemo, useState } from 'react'
 import { fetchFromBackend } from '@/lib/api'
 
+const PRODUCTS = [
+  { label: 'Brake Pad', value: 'P001' },
+  { label: 'Clutch Plate', value: 'P002' },
+  { label: 'Gear Assembly', value: 'P003' },
+]
+
+const LOCATIONS = [
+  { label: 'Chennai Plant', value: '1' },
+  { label: 'Bangalore Distribution Hub', value: '2' },
+  { label: 'Pune Warehouse', value: '3' },
+]
+
 type ForecastResponse = {
-  model_name: string
   prediction: number
-  confidence?: number | null
+  demand_level: string
+  recommendation: string
 }
 
-export default function ForecastCard() {
+export default function DemandForecastCard() {
   const [form, setForm] = useState({
-    store_id: '1',
-    sku_id: '11',
-    total_price: '95',
-    base_price: '100',
-    is_featured_sku: '1',
-    is_display_sku: '0',
-    week: '2024-01-07',
+    locationId: '1',
+    productId: 'P001',
+    sellingPrice: '95',
+    basePrice: '100',
+    planDate: '2024-01-07',
+    featured: '0',
+    displayPromo: '0',
   })
 
   const [result, setResult] = useState<ForecastResponse | null>(null)
   const [loading, setLoading] = useState(false)
   const [error, setError] = useState('')
 
-  const handleChange = (
+  const productLabel = useMemo(
+    () => PRODUCTS.find((p) => p.value === form.productId)?.label || form.productId,
+    [form.productId]
+  )
+
+  const locationLabel = useMemo(
+    () => LOCATIONS.find((p) => p.value === form.locationId)?.label || form.locationId,
+    [form.locationId]
+  )
+
+  function handleChange(
     e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement>
-  ) => {
+  ) {
     setForm((prev) => ({ ...prev, [e.target.name]: e.target.value }))
   }
 
-  const handlePredict = async () => {
+  async function handleSubmit() {
     try {
       setLoading(true)
       setError('')
@@ -39,187 +61,242 @@ export default function ForecastCard() {
       const data = await fetchFromBackend('/predict/forecast', {
         method: 'POST',
         body: {
-          store_id: form.store_id,
-          sku_id: form.sku_id,
-          total_price: Number(form.total_price),
-          base_price: Number(form.base_price),
-          is_featured_sku: Number(form.is_featured_sku),
-          is_display_sku: Number(form.is_display_sku),
-          week: form.week,
+          location_id: form.locationId,
+          product_id: form.productId,
+          selling_price: Number(form.sellingPrice),
+          base_price: Number(form.basePrice),
+          plan_date: form.planDate,
+          featured: Number(form.featured),
+          display_promo: Number(form.displayPromo),
         },
       })
 
       setResult(data)
     } catch (err) {
-      setError(err instanceof Error ? err.message : 'Demand forecast failed')
+      setError(err instanceof Error ? err.message : 'Failed to generate forecast')
     } finally {
       setLoading(false)
     }
   }
 
-  const predictedDemand = result?.prediction ?? 0
-
-  const demandBand =
-    predictedDemand > 200 ? 'High Demand' :
-    predictedDemand > 100 ? 'Moderate Demand' :
-    'Low Demand'
-
-  const recommendation =
-    predictedDemand > 200
-      ? 'Increase replenishment and monitor stock closely.'
-      : predictedDemand > 100
-      ? 'Maintain safety stock and watch sales movement.'
-      : 'Avoid overstocking and review reorder quantity.'
-
   return (
-    <section className="rounded-3xl border bg-white p-6 shadow-sm">
-      <div className="mb-5">
-        <h3 className="text-lg font-semibold text-slate-900">Demand Forecast</h3>
-        <p className="mt-1 text-sm text-slate-600">
-          Enter store, product, and pricing inputs to estimate expected demand.
-        </p>
-      </div>
-
+    <CardShell
+      title="Demand Forecast"
+      subtitle="Predict future product demand from historical sales patterns and pricing context."
+    >
       <div className="grid gap-4 md:grid-cols-2">
-        <div>
-          <label className="mb-2 block text-sm font-medium text-slate-700">
-            Store ID
-          </label>
-          <input
-            name="store_id"
-            value={form.store_id}
+        <SelectField
+          label="Product"
+          name="productId"
+          value={form.productId}
+          onChange={handleChange}
+          options={PRODUCTS}
+        />
+        <SelectField
+          label="Destination / Plant"
+          name="locationId"
+          value={form.locationId}
+          onChange={handleChange}
+          options={LOCATIONS}
+        />
+        <InputField
+          label="Selling Price"
+          name="sellingPrice"
+          value={form.sellingPrice}
+          onChange={handleChange}
+        />
+        <InputField
+          label="Regular Price"
+          name="basePrice"
+          value={form.basePrice}
+          onChange={handleChange}
+        />
+        <InputField
+          label="Planned Date"
+          name="planDate"
+          value={form.planDate}
+          onChange={handleChange}
+          type="date"
+        />
+        <div className="grid grid-cols-2 gap-4">
+          <SelectField
+            label="Featured"
+            name="featured"
+            value={form.featured}
             onChange={handleChange}
-            placeholder="Store ID (example: 1)"
-            className="w-full rounded-xl border px-4 py-2.5"
+            options={[
+              { label: 'No', value: '0' },
+              { label: 'Yes', value: '1' },
+            ]}
           />
-        </div>
-
-        <div>
-          <label className="mb-2 block text-sm font-medium text-slate-700">
-            Product SKU
-          </label>
-          <input
-            name="sku_id"
-            value={form.sku_id}
+          <SelectField
+            label="Promotion"
+            name="displayPromo"
+            value={form.displayPromo}
             onChange={handleChange}
-            placeholder="Product SKU (example: 11)"
-            className="w-full rounded-xl border px-4 py-2.5"
-          />
-        </div>
-
-        <div>
-          <label className="mb-2 block text-sm font-medium text-slate-700">
-            Selling Price
-          </label>
-          <input
-            name="total_price"
-            value={form.total_price}
-            onChange={handleChange}
-            placeholder="Selling Price"
-            className="w-full rounded-xl border px-4 py-2.5"
-          />
-        </div>
-
-        <div>
-          <label className="mb-2 block text-sm font-medium text-slate-700">
-            Base Price
-          </label>
-          <input
-            name="base_price"
-            value={form.base_price}
-            onChange={handleChange}
-            placeholder="Base Price"
-            className="w-full rounded-xl border px-4 py-2.5"
-          />
-        </div>
-
-        <div>
-          <label className="mb-2 block text-sm font-medium text-slate-700">
-            Featured Product
-          </label>
-          <select
-            name="is_featured_sku"
-            value={form.is_featured_sku}
-            onChange={handleChange}
-            className="w-full rounded-xl border px-4 py-2.5"
-          >
-            <option value="1">Yes</option>
-            <option value="0">No</option>
-          </select>
-        </div>
-
-        <div>
-          <label className="mb-2 block text-sm font-medium text-slate-700">
-            Display Promotion
-          </label>
-          <select
-            name="is_display_sku"
-            value={form.is_display_sku}
-            onChange={handleChange}
-            className="w-full rounded-xl border px-4 py-2.5"
-          >
-            <option value="1">Yes</option>
-            <option value="0">No</option>
-          </select>
-        </div>
-
-        <div className="md:col-span-2">
-          <label className="mb-2 block text-sm font-medium text-slate-700">
-            Planning Week
-          </label>
-          <input
-            name="week"
-            value={form.week}
-            onChange={handleChange}
-            placeholder="Planning Week (YYYY-MM-DD)"
-            className="w-full rounded-xl border px-4 py-2.5"
+            options={[
+              { label: 'No', value: '0' },
+              { label: 'Yes', value: '1' },
+            ]}
           />
         </div>
       </div>
 
-      <button
-        onClick={handlePredict}
-        disabled={loading}
-        className="mt-5 rounded-xl bg-slate-900 px-5 py-3 text-sm font-medium text-white disabled:opacity-50"
-      >
-        {loading ? 'Running forecast...' : 'Predict Demand'}
-      </button>
+      <ActionButton onClick={handleSubmit} loading={loading} text="Generate Forecast" />
 
-      {error ? (
-        <p className="mt-4 text-sm text-red-600">{error}</p>
-      ) : null}
+      {error ? <ErrorText text={error} /> : null}
 
       {result ? (
-        <div className="mt-5 rounded-2xl bg-slate-50 p-5">
-          <div className="grid gap-4 md:grid-cols-2">
-            <div className="rounded-2xl bg-white p-4">
-              <p className="text-xs font-medium uppercase tracking-wide text-slate-500">
-                Predicted Demand
-              </p>
-              <p className="mt-2 text-3xl font-bold text-slate-900">
-                {result.prediction.toFixed(2)}
-              </p>
-              <p className="mt-1 text-sm text-slate-600">units</p>
-            </div>
-
-            <div className="rounded-2xl bg-white p-4">
-              <p className="text-xs font-medium uppercase tracking-wide text-slate-500">
-                Demand Level
-              </p>
-              <p className="mt-2 text-xl font-semibold text-slate-900">
-                {demandBand}
-              </p>
-            </div>
-          </div>
-
-          <div className="mt-4 rounded-2xl border bg-white p-4">
-            <p className="text-sm font-semibold text-slate-900">
-              Suggested action
-            </p>
-            <p className="mt-2 text-sm text-slate-600">{recommendation}</p>
-          </div>
-        </div>
+        <ResultPanel
+          heading="Prediction Summary"
+          items={[
+            { label: 'Product', value: productLabel },
+            { label: 'Location', value: locationLabel },
+            { label: 'Forecasted Demand', value: `${Number(result.prediction).toFixed(0)} units` },
+            { label: 'Demand Level', value: result.demand_level },
+          ]}
+          recommendation={result.recommendation}
+          reason="The system used pretrained historical demand patterns, pricing signals, and product-location context to estimate the next expected demand level."
+        />
       ) : null}
+    </CardShell>
+  )
+}
+
+function CardShell({
+  title,
+  subtitle,
+  children,
+}: {
+  title: string
+  subtitle: string
+  children: React.ReactNode
+}) {
+  return (
+    <section className="rounded-3xl border border-slate-200 bg-white p-6 shadow-sm">
+      <h2 className="text-xl font-semibold text-slate-900">{title}</h2>
+      <p className="mt-1 text-sm leading-6 text-slate-600">{subtitle}</p>
+      <div className="mt-5">{children}</div>
     </section>
+  )
+}
+
+function InputField({
+  label,
+  name,
+  value,
+  onChange,
+  type = 'text',
+}: {
+  label: string
+  name: string
+  value: string
+  onChange: (e: React.ChangeEvent<HTMLInputElement>) => void
+  type?: string
+}) {
+  return (
+    <div>
+      <label className="mb-2 block text-sm font-medium text-slate-700">{label}</label>
+      <input
+        type={type}
+        name={name}
+        value={value}
+        onChange={onChange}
+        className="w-full rounded-2xl border border-slate-300 px-4 py-3 outline-none transition focus:border-slate-900"
+      />
+    </div>
+  )
+}
+
+function SelectField({
+  label,
+  name,
+  value,
+  onChange,
+  options,
+}: {
+  label: string
+  name: string
+  value: string
+  onChange: (e: React.ChangeEvent<HTMLSelectElement>) => void
+  options: { label: string; value: string }[]
+}) {
+  return (
+    <div>
+      <label className="mb-2 block text-sm font-medium text-slate-700">{label}</label>
+      <select
+        name={name}
+        value={value}
+        onChange={onChange}
+        className="w-full rounded-2xl border border-slate-300 bg-white px-4 py-3 outline-none transition focus:border-slate-900"
+      >
+        {options.map((option) => (
+          <option key={option.value} value={option.value}>
+            {option.label}
+          </option>
+        ))}
+      </select>
+    </div>
+  )
+}
+
+function ActionButton({
+  onClick,
+  loading,
+  text,
+}: {
+  onClick: () => void
+  loading: boolean
+  text: string
+}) {
+  return (
+    <button
+      onClick={onClick}
+      disabled={loading}
+      className="mt-5 rounded-2xl bg-slate-900 px-5 py-3 text-sm font-semibold text-white transition hover:bg-slate-800 disabled:cursor-not-allowed disabled:opacity-60"
+    >
+      {loading ? 'Processing...' : text}
+    </button>
+  )
+}
+
+function ErrorText({ text }: { text: string }) {
+  return <p className="mt-4 text-sm text-red-600">{text}</p>
+}
+
+function ResultPanel({
+  heading,
+  items,
+  recommendation,
+  reason,
+}: {
+  heading: string
+  items: { label: string; value: string }[]
+  recommendation: string
+  reason: string
+}) {
+  return (
+    <div className="mt-6 rounded-3xl bg-slate-50 p-5">
+      <h3 className="text-base font-semibold text-slate-900">{heading}</h3>
+
+      <div className="mt-4 grid gap-4 md:grid-cols-2">
+        {items.map((item) => (
+          <div key={item.label} className="rounded-2xl bg-white p-4">
+            <p className="text-sm text-slate-500">{item.label}</p>
+            <p className="mt-1 font-semibold text-slate-900">{item.value}</p>
+          </div>
+        ))}
+      </div>
+
+      <div className="mt-4 rounded-2xl bg-white p-4">
+        <p className="text-sm text-slate-500">Recommended Action</p>
+        <p className="mt-1 font-semibold text-slate-900">{recommendation}</p>
+      </div>
+
+      <div className="mt-4 rounded-2xl bg-white p-4">
+        <p className="text-sm text-slate-500">Why this was suggested</p>
+        <p className="mt-1 text-sm leading-6 text-slate-700">{reason}</p>
+      </div>
+    </div>
   )
 }

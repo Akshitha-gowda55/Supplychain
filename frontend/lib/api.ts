@@ -29,6 +29,7 @@ export async function fetchFromBackend(
   })
 
   let data: any = null
+
   try {
     data = await response.json()
   } catch {
@@ -43,9 +44,7 @@ export async function fetchFromBackend(
     })
 
     const errorMessage = Array.isArray(data?.detail)
-      ? data.detail
-          .map((item: any) => item?.msg || JSON.stringify(item))
-          .join(', ')
+      ? data.detail.map((item: any) => item?.msg || JSON.stringify(item)).join(', ')
       : typeof data?.detail === 'string'
       ? data.detail
       : data?.error || 'Backend request failed'

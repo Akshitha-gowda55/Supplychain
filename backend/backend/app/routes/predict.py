@@ -1,51 +1,90 @@
-from __future__ import annotations
-
 from fastapi import APIRouter, HTTPException
-
 from app.schemas.predict_schemas import (
-    DelayRiskRequest,
-    ForecastRequest,
-    PredictionResponse,
-    ShipmentRiskRequest,
-    StockoutRiskRequest,
+    ForecastSimpleRequest,
+    StockoutSimpleRequest,
+    DelaySimpleRequest,
 )
-from app.services.predict_service import (
-    delay_predict,
-    forecast_predict,
-    shipment_predict,
-    stockout_predict,
+from app.services.payload_builder import (
+    build_forecast_payload,
+    build_stockout_payload,
+    build_delay_payload,
+)
+from app.services.model_service import (
+    predict_forecast,
+    predict_stockout,
+    predict_delay,
 )
 
-router = APIRouter()
+router = APIRouter(prefix="/predict", tags=["Predict"])
 
 
-@router.post("/forecast", response_model=PredictionResponse)
-def predict_forecast(payload: ForecastRequest):
+@router.post("/forecast")
+def forecast(request: ForecastSimpleRequest):
     try:
-        return forecast_predict(payload.model_dump())
+        df = build_forecast_payload(request.model_dump())
+        prediction = predict_forecast(df)
+
+        level = "Low"
+        if prediction >= 200:
+            level = "High"
+        elif prediction >= 100:
+            level = "Medium"
+
+        recommendation = (
+            "Increase stock for this item"
+            if prediction >= 200
+            else "Keep normal stock and monitor demand"
+            if prediction >= 100
+            else "Avoid overstocking"
+        )
+
+        return {
+            "prediction": float(prediction),
+            "demand_level": level,
+            "recommendation": recommendation,
+        }
     except Exception as e:
         raise HTTPException(status_code=500, detail=str(e))
 
 
-@router.post("/stockout", response_model=PredictionResponse)
-def predict_stockout(payload: StockoutRiskRequest):
+@router.post("/stockout")
+def stockout(request: StockoutSimpleRequest):
     try:
-        return stockout_predict(payload.model_dump())
+        df = build_stockout_payload(request.model_dump())
+        prediction = int(predict_stockout(df))
+
+        days_left = 0
+        if request.expected_daily_sales > 0:
+            days_left = request.available_units / request.expected_daily_sales
+
+        return {
+            "prediction": prediction,
+            "risk_label": "High risk" if prediction == 1 else "Low risk",
+            "days_left": round(days_left, 1),
+            "recommendation": (
+                "Refill soon to avoid shortage"
+                if prediction == 1
+                else "Stock level is acceptable"
+            ),
+        }
     except Exception as e:
         raise HTTPException(status_code=500, detail=str(e))
 
 
-@router.post("/delay", response_model=PredictionResponse)
-def predict_delay(payload: DelayRiskRequest):
+@router.post("/delay")
+def delay(request: DelaySimpleRequest):
     try:
-        return delay_predict(payload.model_dump())
-    except Exception as e:
-        raise HTTPException(status_code=500, detail=str(e))
+        df = build_delay_payload(request.model_dump())
+        prediction = int(predict_delay(df))
 
-
-@router.post("/shipment", response_model=PredictionResponse)
-def predict_shipment(payload: ShipmentRiskRequest):
-    try:
-        return shipment_predict(payload.model_dump())
+        return {
+            "prediction": prediction,
+            "risk_label": "Delay likely" if prediction == 1 else "Delay unlikely",
+            "recommendation": (
+                "Use a backup route or safer shipping option"
+                if prediction == 1
+                else "Current shipment plan looks stable"
+            ),
+        }
     except Exception as e:
         raise HTTPException(status_code=500, detail=str(e))

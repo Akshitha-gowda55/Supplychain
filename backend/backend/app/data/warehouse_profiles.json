@@ -1,0 +1,12 @@
+{
+  "W1": {
+    "warehouse_inventory_level": 220,
+    "weather_condition": "Clear",
+    "traffic_level": "Medium"
+  },
+  "W2": {
+    "warehouse_inventory_level": 160,
+    "weather_condition": "Rain",
+    "traffic_level": "High"
+  }
+}

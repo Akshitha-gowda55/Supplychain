@@ -1,0 +1,12 @@
+{
+  "S1": {
+    "supplier_reliability_score": 0.88,
+    "default_shipping_method": "Road",
+    "processing_time_days": 2
+  },
+  "S2": {
+    "supplier_reliability_score": 0.76,
+    "default_shipping_method": "Rail",
+    "processing_time_days": 3
+  }
+}

@@ -1,151 +1,195 @@
 'use client'
 
-import { useState } from 'react'
+import { useMemo, useState } from 'react'
 import { fetchFromBackend } from '@/lib/api'
-type RiskResponse = {
-  risk_level?: string
-  score?: number
-  disruption_type?: string
-  recommendation?: string
-  message?: string
+
+const PRODUCTS = [
+  { label: 'Brake Pad', value: 'P001' },
+  { label: 'Clutch Plate', value: 'P002' },
+  { label: 'Gear Assembly', value: 'P003' },
+]
+
+const WAREHOUSES = [
+  { label: 'Chennai Warehouse', value: 'W1' },
+  { label: 'Pune Warehouse', value: 'W2' },
+  { label: 'Bangalore Warehouse', value: 'W3' },
+]
+
+type StockResponse = {
+  prediction: number
+  risk_label: string
+  days_left: number
+  recommendation: string
 }
 
-export default function RiskCard() {
-  const [supplierDelayDays, setSupplierDelayDays] = useState(3)
-  const [demandChangePercent, setDemandChangePercent] = useState(15)
-  const [portStatus, setPortStatus] = useState('normal')
+export default function InventoryRiskCard() {
+  const [form, setForm] = useState({
+    locationId: 'W1',
+    productId: 'P001',
+    availableUnits: '120',
+    expectedDailySales: '30',
+    refillDays: '4',
+  })
 
-  const [result, setResult] = useState<RiskResponse | null>(null)
+  const [result, setResult] = useState<StockResponse | null>(null)
   const [loading, setLoading] = useState(false)
   const [error, setError] = useState('')
 
-  async function handleAnalyzeRisk() {
+  const productLabel = useMemo(
+    () => PRODUCTS.find((p) => p.value === form.productId)?.label || form.productId,
+    [form.productId]
+  )
+
+  const warehouseLabel = useMemo(
+    () => WAREHOUSES.find((p) => p.value === form.locationId)?.label || form.locationId,
+    [form.locationId]
+  )
+
+  function handleChange(
+    e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement>
+  ) {
+    setForm((prev) => ({ ...prev, [e.target.name]: e.target.value }))
+  }
+
+  async function handleSubmit() {
     try {
       setLoading(true)
       setError('')
+      setResult(null)
 
-     const data = await fetchFromBackend(
-  `/risk/stockout?sku_id=SKU01&region_id=RGN2`
-)
+      const data = await fetchFromBackend('/predict/stockout', {
+        method: 'POST',
+        body: {
+          location_id: form.locationId,
+          product_id: form.productId,
+          available_units: Number(form.availableUnits),
+          expected_daily_sales: Number(form.expectedDailySales),
+          refill_days: Number(form.refillDays),
+        },
+      })
 
       setResult(data)
     } catch (err) {
-      setError('Failed to analyze risk')
-      console.error(err)
+      setError(err instanceof Error ? err.message : 'Failed to check stock risk')
     } finally {
       setLoading(false)
     }
   }
 
-  function getRiskBadgeClass(riskLevel?: string) {
-    if (riskLevel === 'High') return 'bg-red-100 text-red-700'
-    if (riskLevel === 'Medium') return 'bg-yellow-100 text-yellow-700'
-    if (riskLevel === 'Low') return 'bg-green-100 text-green-700'
-    return 'bg-gray-100 text-gray-700'
-  }
-
   return (
-    <section className="mb-10">
-      <div className="rounded-2xl bg-white p-6 shadow">
-        <h2 className="mb-4 text-xl font-semibold text-gray-800">
-          Risk Analysis
-        </h2>
+    <section className="rounded-3xl border border-slate-200 bg-white p-6 shadow-sm">
+      <h2 className="text-xl font-semibold text-slate-900">Inventory Refill Risk</h2>
+      <p className="mt-1 text-sm leading-6 text-slate-600">
+        Predict whether inventory may run low soon based on current stock, daily movement, and refill time.
+      </p>
 
-        <div className="grid grid-cols-1 gap-4 md:grid-cols-4">
-          <div>
-            <label className="mb-2 block text-sm font-medium text-gray-700">
-              Supplier Delay (days)
-            </label>
-            <input
-              type="number"
-              value={supplierDelayDays}
-              onChange={(e) => setSupplierDelayDays(Number(e.target.value))}
-              className="w-full rounded-xl border border-gray-300 p-3 outline-none"
-            />
+      <div className="mt-5 grid gap-4 md:grid-cols-2">
+        <SelectField label="Product" name="productId" value={form.productId} onChange={handleChange} options={PRODUCTS} />
+        <SelectField label="Warehouse" name="locationId" value={form.locationId} onChange={handleChange} options={WAREHOUSES} />
+        <InputField label="Current Stock" name="availableUnits" value={form.availableUnits} onChange={handleChange} />
+        <InputField label="Average Daily Sales" name="expectedDailySales" value={form.expectedDailySales} onChange={handleChange} />
+        <InputField label="Refill Lead Time (days)" name="refillDays" value={form.refillDays} onChange={handleChange} />
+      </div>
+
+      <button
+        onClick={handleSubmit}
+        disabled={loading}
+        className="mt-5 rounded-2xl bg-slate-900 px-5 py-3 text-sm font-semibold text-white transition hover:bg-slate-800 disabled:cursor-not-allowed disabled:opacity-60"
+      >
+        {loading ? 'Processing...' : 'Assess Inventory Risk'}
+      </button>
+
+      {error ? <p className="mt-4 text-sm text-red-600">{error}</p> : null}
+
+      {result ? (
+        <div className="mt-6 rounded-3xl bg-slate-50 p-5">
+          <h3 className="text-base font-semibold text-slate-900">Risk Summary</h3>
+
+          <div className="mt-4 grid gap-4 md:grid-cols-2">
+            <InfoCard title="Product" value={productLabel} />
+            <InfoCard title="Warehouse" value={warehouseLabel} />
+            <InfoCard title="Risk Level" value={result.risk_label} />
+            <InfoCard title="Estimated Stock Cover" value={`${result.days_left} days`} />
           </div>
 
-          <div>
-            <label className="mb-2 block text-sm font-medium text-gray-700">
-              Demand Change (%)
-            </label>
-            <input
-              type="number"
-              value={demandChangePercent}
-              onChange={(e) => setDemandChangePercent(Number(e.target.value))}
-              className="w-full rounded-xl border border-gray-300 p-3 outline-none"
-            />
+          <div className="mt-4 rounded-2xl bg-white p-4">
+            <p className="text-sm text-slate-500">Recommended Action</p>
+            <p className="mt-1 font-semibold text-slate-900">{result.recommendation}</p>
           </div>
 
-          <div>
-            <label className="mb-2 block text-sm font-medium text-gray-700">
-              Port Status
-            </label>
-            <select
-              value={portStatus}
-              onChange={(e) => setPortStatus(e.target.value)}
-              className="w-full rounded-xl border border-gray-300 p-3 outline-none"
-            >
-              <option value="normal">Normal</option>
-              <option value="congested">Congested</option>
-              <option value="closed">Closed</option>
-            </select>
-          </div>
-
-          <div className="flex items-end">
-            <button
-              onClick={handleAnalyzeRisk}
-              disabled={loading}
-              className="w-full rounded-xl bg-black px-5 py-3 text-white disabled:opacity-50"
-            >
-              {loading ? 'Analyzing...' : 'Analyze Risk'}
-            </button>
+          <div className="mt-4 rounded-2xl bg-white p-4">
+            <p className="text-sm text-slate-500">Why this was suggested</p>
+            <p className="mt-1 text-sm leading-6 text-slate-700">
+              The system compared current inventory against expected daily movement and refill lead time to estimate how soon this product may face shortage risk.
+            </p>
           </div>
         </div>
-
-        {error && (
-          <div className="mt-4 rounded-xl border border-red-200 bg-red-50 p-4 text-red-700">
-            {error}
-          </div>
-        )}
-
-        {result && (
-          <div className="mt-6 grid grid-cols-1 gap-4 md:grid-cols-2">
-            <div className="rounded-xl border p-4">
-              <p className="text-sm text-gray-500">Risk Level</p>
-              <div className="mt-2">
-                <span
-                  className={`rounded-full px-3 py-1 text-sm font-medium ${getRiskBadgeClass(
-                    result.risk_level
-                  )}`}
-                >
-                  {result.risk_level || 'N/A'}
-                </span>
-              </div>
-            </div>
-
-            <div className="rounded-xl border p-4">
-              <p className="text-sm text-gray-500">Risk Score</p>
-              <p className="mt-1 text-lg font-semibold">
-                {result.score ?? 'N/A'}
-              </p>
-            </div>
-
-            <div className="rounded-xl border p-4 md:col-span-2">
-              <p className="text-sm text-gray-500">Disruption Type</p>
-              <p className="mt-1 text-lg font-semibold">
-                {result.disruption_type || 'N/A'}
-              </p>
-            </div>
-
-            <div className="rounded-xl bg-gray-50 p-4 md:col-span-2">
-              <p className="text-sm text-gray-500">Recommended Action</p>
-              <p className="mt-2 text-lg font-semibold text-gray-900">
-                {result.recommendation || result.message || 'No recommendation returned'}
-              </p>
-            </div>
-          </div>
-        )}
-      </div>
+      ) : null}
     </section>
+  )
+}
+
+function InputField({
+  label,
+  name,
+  value,
+  onChange,
+}: {
+  label: string
+  name: string
+  value: string
+  onChange: (e: React.ChangeEvent<HTMLInputElement>) => void
+}) {
+  return (
+    <div>
+      <label className="mb-2 block text-sm font-medium text-slate-700">{label}</label>
+      <input
+        name={name}
+        value={value}
+        onChange={onChange}
+        className="w-full rounded-2xl border border-slate-300 px-4 py-3 outline-none transition focus:border-slate-900"
+      />
+    </div>
+  )
+}
+
+function SelectField({
+  label,
+  name,
+  value,
+  onChange,
+  options,
+}: {
+  label: string
+  name: string
+  value: string
+  onChange: (e: React.ChangeEvent<HTMLSelectElement>) => void
+  options: { label: string; value: string }[]
+}) {
+  return (
+    <div>
+      <label className="mb-2 block text-sm font-medium text-slate-700">{label}</label>
+      <select
+        name={name}
+        value={value}
+        onChange={onChange}
+        className="w-full rounded-2xl border border-slate-300 bg-white px-4 py-3 outline-none transition focus:border-slate-900"
+      >
+        {options.map((option) => (
+          <option key={option.value} value={option.value}>
+            {option.label}
+          </option>
+        ))}
+      </select>
+    </div>
+  )
+}
+
+function InfoCard({ title, value }: { title: string; value: string }) {
+  return (
+    <div className="rounded-2xl bg-white p-4">
+      <p className="text-sm text-slate-500">{title}</p>
+      <p className="mt-1 font-semibold text-slate-900">{value}</p>
+    </div>
   )
 }

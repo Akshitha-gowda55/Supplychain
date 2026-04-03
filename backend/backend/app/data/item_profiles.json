@@ -1,0 +1,36 @@
+{
+  "P001": {
+    "sku_id": "P001",
+    "sku_name": "Brake Pad Standard",
+    "subcategory": "Auto Parts",
+    "unit_cost": 42.0,
+    "selling_price": 60.0,
+    "shelf_life_days": 180,
+    "weight_kg": 1.4,
+    "volume_m3": 0.02,
+    "fragile": 0,
+    "hazardous": 0,
+    "storage_type": "Standard",
+    "criticality_class_x": "High",
+    "criticality_class_y": "High",
+    "reorder_review_days": 7,
+    "max_allowed_stockout_percent": 5.0
+  },
+  "P002": {
+    "sku_id": "P002",
+    "sku_name": "Clutch Plate",
+    "subcategory": "Auto Parts",
+    "unit_cost": 75.0,
+    "selling_price": 105.0,
+    "shelf_life_days": 240,
+    "weight_kg": 2.1,
+    "volume_m3": 0.04,
+    "fragile": 0,
+    "hazardous": 0,
+    "storage_type": "Standard",
+    "criticality_class_x": "Medium",
+    "criticality_class_y": "Medium",
+    "reorder_review_days": 7,
+    "max_allowed_stockout_percent": 6.0
+  }
+}
