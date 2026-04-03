@@ -1,0 +1,7 @@
+sku_id,forecast_next_7_days,forecast_next_30_days,trend,confidence
+SKU-101,290,1250,Upward,0.91
+SKU-102,260,1100,Upward,0.84
+SKU-103,420,1800,Stable,0.88
+SKU-104,240,980,Upward,0.82
+SKU-105,390,1670,Stable,0.90
+SKU-106,210,860,Downward,0.79

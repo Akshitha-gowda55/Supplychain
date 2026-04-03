@@ -1,0 +1,32 @@
+{
+  "model_type": "forecast_regression",
+  "rows_used": 150150,
+  "target": "units_sold",
+  "mae": 19.1059659044694,
+  "rmse": 32.51739008144051,
+  "r2": 0.6777384941429752,
+  "features_numeric": [
+    "store_id",
+    "sku_id",
+    "total_price",
+    "base_price",
+    "is_featured_sku",
+    "is_display_sku",
+    "discount",
+    "sku_name",
+    "category",
+    "subcategory",
+    "unit_cost",
+    "selling_price",
+    "shelf_life_days",
+    "criticality_class",
+    "weight_kg",
+    "volume_m3",
+    "storage_type",
+    "fragile",
+    "hazardous",
+    "week_num",
+    "month"
+  ],
+  "features_categorical": []
+}

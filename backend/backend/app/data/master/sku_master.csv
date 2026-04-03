@@ -1,0 +1,21 @@
+sku_id,sku_name,category,subcategory,unit_cost,selling_price,shelf_life_days,criticality_class,weight_kg,volume_m3,storage_type,fragile,hazardous
+SKU001,Brake Pad Set,Automotive Parts,Braking,120,180,1095,A,2.1,0.003,Dry,No,No
+SKU002,Clutch Plate,Automotive Parts,Transmission,340,480,1095,A,3.8,0.005,Dry,No,No
+SKU003,Gear Assembly,Transmission,Drive Train,850,1120,1460,A,7.5,0.012,Dry,No,No
+SKU004,Engine Oil Seal,Engine Components,Sealing,40,65,730,B,0.3,0.001,Dry,No,No
+SKU005,Fuel Filter,Engine Components,Filtration,75,120,540,B,0.6,0.002,Dry,No,No
+SKU006,Air Filter,Engine Components,Filtration,60,95,365,B,0.5,0.002,Dry,No,No
+SKU007,Radiator Hose,Cooling System,Hoses,95,145,730,B,0.8,0.003,Dry,No,No
+SKU008,Shock Absorber,Suspension,Suspension Parts,420,590,1095,A,4.2,0.007,Dry,No,No
+SKU009,Wheel Bearing,Chassis,Bearings,150,220,1460,A,1.1,0.002,Dry,No,No
+SKU010,Drive Belt,Engine Components,Belts,55,90,365,B,0.4,0.001,Dry,No,No
+SKU011,Battery Cable,Electrical,Wiring,110,165,730,B,0.9,0.002,Dry,No,No
+SKU012,Headlamp Unit,Electrical,Lighting,280,410,730,B,1.6,0.004,Dry,Yes,No
+SKU013,Spark Plug,Ignition,Ignition Parts,25,45,1095,C,0.1,0.0005,Dry,No,No
+SKU014,Starter Motor,Electrical,Motors,620,860,1095,A,5.1,0.008,Dry,No,No
+SKU015,Alternator,Electrical,Charging System,780,1040,1095,A,5.8,0.009,Dry,No,No
+SKU016,Steering Rack,Steering,Steering Parts,950,1280,1460,A,8.2,0.014,Dry,No,No
+SKU017,Disc Rotor,Braking,Rotors,260,390,1095,A,6.5,0.01,Dry,No,No
+SKU018,Coolant Bottle,Cooling System,Reservoirs,85,130,730,C,0.7,0.003,Dry,Yes,No
+SKU019,ABS Sensor,Electronics,Sensors,210,310,730,A,0.25,0.001,Controlled,Yes,No
+SKU020,ECU Module,Electronics,Control Units,1800,2400,1460,A,0.9,0.003,Controlled,Yes,No

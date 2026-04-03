@@ -1,0 +1,4 @@
+warehouse_id,warehouse_name,city,capacity
+W1,Bangalore WH,Bangalore,1000
+W2,Mumbai WH,Mumbai,1200
+W3,Hyderabad WH,Hyderabad,900

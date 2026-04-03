@@ -1,0 +1,7 @@
+route_id,carrier_id,carrier_name,transport_mode,transit_time_days,route_cost,co2_emission,avg_delay_rate,route_disruption_flag,carrier_capacity
+R1,C1,DHL,Road,4,3000,180,8,0,100
+R2,C2,Maersk,Sea,9,1800,120,18,0,200
+R3,C3,DB Schenker,Rail,6,2400,100,10,0,120
+R4,C4,FedEx,Air,2,5200,350,6,0,60
+R5,C5,UPS,Road,5,2800,170,9,1,90
+R6,C6,Kuehne+Nagel,Sea,11,1600,110,22,1,180

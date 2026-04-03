@@ -1,0 +1,4 @@
+disruption_id,disruption_type,location,start_date,duration_days,severity,impacted_supplier_id,impacted_route_id
+D1,Supplier Delay,Zone A,2026-03-20,5,High,S2,
+D2,Route Block,Port X,2026-03-22,4,High,,R4
+D3,Demand Surge,South Region,2026-03-25,7,Medium,,

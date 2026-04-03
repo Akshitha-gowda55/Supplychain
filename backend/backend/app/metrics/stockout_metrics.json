@@ -1,0 +1,62 @@
+{
+  "model_type": "stockout_classification",
+  "rows_used": 2800,
+  "target": "stockout_risk",
+  "accuracy": 0.7375,
+  "classification_report": {
+    "0": {
+      "precision": 0.7551020408163265,
+      "recall": 0.9644549763033176,
+      "f1-score": 0.8470343392299687,
+      "support": 422.0
+    },
+    "1": {
+      "precision": 0.2857142857142857,
+      "recall": 0.043478260869565216,
+      "f1-score": 0.07547169811320754,
+      "support": 138.0
+    },
+    "accuracy": 0.7375,
+    "macro avg": {
+      "precision": 0.5204081632653061,
+      "recall": 0.5039666185864414,
+      "f1-score": 0.46125301867158813,
+      "support": 560.0
+    },
+    "weighted avg": {
+      "precision": 0.6394314868804665,
+      "recall": 0.7375,
+      "f1-score": 0.6568992598119098,
+      "support": 560.0
+    }
+  },
+  "features_numeric": [
+    "current_stock",
+    "daily_demand",
+    "lead_time_days",
+    "supplier_reliability_score",
+    "promotion_active",
+    "days_of_cover",
+    "sku_id",
+    "sku_name",
+    "category",
+    "subcategory",
+    "unit_cost",
+    "selling_price",
+    "shelf_life_days",
+    "criticality_class_x",
+    "weight_kg",
+    "volume_m3",
+    "storage_type",
+    "fragile",
+    "hazardous",
+    "criticality_class_y",
+    "target_service_level",
+    "safety_stock_multiplier",
+    "max_allowed_stockout_percent",
+    "reorder_review_days"
+  ],
+  "features_categorical": [
+    "product_id"
+  ]
+}

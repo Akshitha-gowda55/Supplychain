@@ -1,0 +1,9 @@
+carrier_id,carrier_name,transport_mode,max_capacity_kg,cost_per_km,co2_per_km,on_time_rate,avg_speed_kmph,carrier_rating,service_region,active
+C001,BlueDart Freight,Road,5000,18,0.82,0.91,55,4.5,Pan India,Yes
+C002,Express Rail Cargo,Rail,12000,10,0.45,0.87,70,4.2,North;West;South,Yes
+C003,AirSwift Cargo,Air,1500,55,2.8,0.95,500,4.7,Metro Cities,Yes
+C004,PortLink Shipping,Sea,30000,6,0.3,0.79,35,4.0,Coastal,Yes
+C005,HighwayMax Logistics,Road,8000,20,0.9,0.88,52,4.3,Pan India,Yes
+C006,GreenRoute Transport,Road,4000,16,0.7,0.86,50,4.1,South;West,Yes
+C007,National Freight Rail,Rail,15000,9,0.42,0.84,68,4.0,Pan India,Yes
+C008,Priority Express Air,Air,1000,62,3.1,0.97,520,4.8,Metro Cities,Yes

@@ -1,0 +1,44 @@
+{
+  "model_type": "delay_classification",
+  "rows_used": 2800,
+  "target": "delayed",
+  "accuracy": 0.675,
+  "classification_report": {
+    "0": {
+      "precision": 0.7128712871287128,
+      "recall": 0.906801007556675,
+      "f1-score": 0.7982261640798226,
+      "support": 397.0
+    },
+    "1": {
+      "precision": 0.32727272727272727,
+      "recall": 0.11042944785276074,
+      "f1-score": 0.1651376146788991,
+      "support": 163.0
+    },
+    "accuracy": 0.675,
+    "macro avg": {
+      "precision": 0.5200720072007201,
+      "recall": 0.5086152277047179,
+      "f1-score": 0.48168188937936085,
+      "support": 560.0
+    },
+    "weighted avg": {
+      "precision": 0.6006345634563455,
+      "recall": 0.675,
+      "f1-score": 0.6139521755934824,
+      "support": 560.0
+    }
+  },
+  "features_numeric": [
+    "order_quantity",
+    "shipping_distance_km",
+    "supplier_reliability_score",
+    "warehouse_inventory_level",
+    "fulfillment_pressure"
+  ],
+  "features_categorical": [
+    "shipping_method",
+    "weather_condition"
+  ]
+}

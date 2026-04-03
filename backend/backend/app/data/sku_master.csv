@@ -1,0 +1,6 @@
+sku_id,sku_name,category,unit_cost,priority_level
+SKU01,Brake Module A,Braking,1200,High
+SKU02,Steering Assembly B,Steering,950,High
+SKU03,Clutch Plate C,Transmission,700,Medium
+SKU04,Gear Housing D,Transmission,880,Medium
+SKU05,Suspension Arm E,Suspension,640,Medium

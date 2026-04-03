@@ -1,0 +1,76 @@
+{
+  "model_type": "shipment_classification",
+  "rows_used": 15549,
+  "target": "label",
+  "accuracy": 0.5884244372990354,
+  "classification_report": {
+    "-1": {
+      "precision": 0.4007071302298173,
+      "recall": 0.9590973201692524,
+      "f1-score": 0.5652535328345802,
+      "support": 709.0
+    },
+    "0": {
+      "precision": 0.45806451612903226,
+      "recall": 0.11716171617161716,
+      "f1-score": 0.18659658344283836,
+      "support": 606.0
+    },
+    "1": {
+      "precision": 0.8577106518282989,
+      "recall": 0.6011142061281337,
+      "f1-score": 0.706845725515886,
+      "support": 1795.0
+    },
+    "accuracy": 0.5884244372990354,
+    "macro avg": {
+      "precision": 0.5721607660623828,
+      "recall": 0.5591244141563344,
+      "f1-score": 0.4862319472644348,
+      "support": 3110.0
+    },
+    "weighted avg": {
+      "precision": 0.6756524347713603,
+      "recall": 0.5884244372990354,
+      "f1-score": 0.5731930423302549,
+      "support": 3110.0
+    }
+  },
+  "features_numeric": [
+    "profit_per_order",
+    "sales_per_customer",
+    "category_id",
+    "customer_zipcode",
+    "department_id",
+    "latitude",
+    "longitude",
+    "order_item_discount",
+    "order_item_discount_rate",
+    "order_item_product_price",
+    "order_item_profit_ratio",
+    "order_item_quantity",
+    "sales",
+    "order_item_total_amount",
+    "order_profit_per_order",
+    "product_category_id",
+    "product_price",
+    "shipping_delay_days"
+  ],
+  "features_categorical": [
+    "payment_type",
+    "category_name",
+    "customer_city",
+    "customer_country",
+    "customer_segment",
+    "customer_state",
+    "department_name",
+    "market",
+    "order_city",
+    "order_country",
+    "order_region",
+    "order_state",
+    "order_status",
+    "product_name",
+    "shipping_mode"
+  ]
+}

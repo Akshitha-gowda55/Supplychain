@@ -1,0 +1,9 @@
+warehouse_id,warehouse_name,city,state,warehouse_type,capacity_units,daily_throughput,handling_cost_per_unit,storage_cost_per_unit,latitude,longitude,region
+W001,Bangalore Distribution Center,Bangalore,Karnataka,Distribution Center,50000,8200,12,3.5,12.9716,77.5946,South
+W002,Chennai Plant Warehouse,Chennai,Tamil Nadu,Plant Warehouse,42000,6800,10,3.1,13.0827,80.2707,South
+W003,Pune Regional Hub,Pune,Maharashtra,Regional Hub,38000,6100,11,3.3,18.5204,73.8567,West
+W004,Hyderabad Central Hub,Hyderabad,Telangana,Regional Hub,45000,7600,11,3.4,17.385,78.4867,South
+W005,Delhi North DC,Delhi,Delhi,Distribution Center,52000,8700,13,3.8,28.6139,77.209,North
+W006,Ahmedabad West Hub,Ahmedabad,Gujarat,Regional Hub,36000,5400,10,3.0,23.0225,72.5714,West
+W007,Kolkata East Hub,Kolkata,West Bengal,Regional Hub,34000,5000,10,2.9,22.5726,88.3639,East
+W008,Nagpur Transit Center,Nagpur,Maharashtra,Transit Center,28000,4700,9,2.7,21.1458,79.0882,Central

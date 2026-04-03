@@ -1,0 +1,4 @@
+carrier_id,carrier_name,cost_factor,avg_delay_rate,co2_factor,capacity_limit
+C1,FastTrans,1.30,0.08,1.20,500
+C2,BalanceLogix,1.00,0.12,1.00,700
+C3,GreenMove,0.90,0.18,0.70,600

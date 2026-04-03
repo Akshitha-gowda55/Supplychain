@@ -1,0 +1,11 @@
+event_id,event_date,event_type,region,city,severity,impact_lead_time_days,impact_cost_percent,impact_capacity_percent,affected_mode,notes
+E001,2026-01-12,Port Closure,South,Chennai,High,4,18,35,Sea,Temporary terminal shutdown
+E002,2026-01-18,Heavy Rain,South,Bangalore,Medium,2,6,10,Road,Urban flooding caused delivery slowdown
+E003,2026-01-25,Supplier Delay,West,Pune,High,5,12,20,Road,Key supplier production issue
+E004,2026-02-03,Highway Block,South,Hyderabad,Medium,1,5,8,Road,Traffic diversion due to road repair
+E005,2026-02-10,Rail Congestion,North,Delhi,Medium,2,7,12,Rail,Freight slot availability reduced
+E006,2026-02-15,Storm Alert,East,Kolkata,High,3,10,18,Road,Weather-related operational disruption
+E007,2026-02-20,Fuel Price Spike,Pan India,Multiple,Low,0,9,0,Road,Transport cost increase only
+E008,2026-02-28,Warehouse Equipment Failure,West,Ahmedabad,Medium,2,4,15,Internal,Sorting line downtime
+E009,2026-03-05,Air Cargo Capacity Shortage,South,Chennai,High,1,14,25,Air,Reduced flight cargo slots
+E010,2026-03-12,Regional Strike,North,Delhi,High,3,11,22,Road,Driver availability reduced

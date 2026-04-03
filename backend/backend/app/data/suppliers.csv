@@ -1,0 +1,4 @@
+supplier_id,supplier_name,lat,lng,risk_level
+S1,Supplier S1,12.9716,77.5946,Low
+S2,Supplier S2,19.0760,72.8777,High
+S3,Supplier S3,28.6139,77.2090,Medium
